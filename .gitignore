@@ -28,6 +28,7 @@ __pycache__/
 # Generated data and local models
 data/
 vector_db/
+scratch/
 
 # OS and IDE files
 .DS_Store
@@ -36,7 +37,6 @@ Thumbs.db
 .idea/
 .sf/
 
-# Keep curated app data and the backend environment template in source control
+# Source-controlled project templates
 !src/data/
 !src/data/restaurants.js
-!backend/.env.example
