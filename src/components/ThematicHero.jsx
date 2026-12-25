@@ -1,98 +1,28 @@
 import { motion } from 'framer-motion';
+import { MapPin, ArrowRight } from 'lucide-react';
 
-export default function ThematicHero() {
+export default function ThematicHero({ userCity, userState, onOpenLocation }) {
   return (
-    <div style={{
-      position: 'relative',
-      width: '100vw',
-      minHeight: '100vh',
-      background: 'linear-gradient(180deg, #D32F2F 0%, #9A0007 100%)', // Deep cinematic red
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      overflow: 'hidden',
-      paddingTop: '80px' // offset for header
-    }}>
-      
-      {/* Floating Quote */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3, duration: 1 }}
-        style={{
-          position: 'absolute',
-          top: '20%',
-          left: '10%',
-          color: '#FFF',
-          fontFamily: 'serif',
-          maxWidth: '400px',
-          zIndex: 10
-        }}
-      >
-        <h1 style={{ fontSize: '3.5rem', fontWeight: '900', lineHeight: '1.1', marginBottom: '10px' }}>
-          Taste the <br/><span style={{ color: '#FFC857' }}>Culture.</span>
-        </h1>
-        <p style={{ fontSize: '1.2rem', opacity: 0.9, letterSpacing: '1px' }}>
-          Every dish is a journey. Let CravingAI be your guide.
-        </p>
-      </motion.div>
-
-      {/* Massive Floating Food Visual (Asian Noodles) */}
-      <motion.div
-        initial={{ scale: 0.8, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.5, type: 'spring' }}
-        style={{ position: 'relative', zIndex: 5, marginTop: '10vh' }}
-      >
-        {/* Glow */}
-        <div style={{
-          position: 'absolute',
-          top: '50%', left: '50%', transform: 'translate(-50%, -50%)',
-          width: '400px', height: '400px',
-          background: '#FF7A30', filter: 'blur(100px)', opacity: 0.6,
-          zIndex: -1
-        }} />
-        
-        <motion.img 
-          src="https://images.unsplash.com/photo-1552611052-33e04de081de?w=800&q=80" // High quality ramen/noodle bowl
-          alt="Floating Noodles"
-          animate={{ y: [0, -25, 0] }}
-          transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
-          style={{
-            width: '600px',
-            maxWidth: '90vw',
-            borderRadius: '50%',
-            boxShadow: '0 30px 60px rgba(0,0,0,0.5)',
-            border: '8px solid #FFF',
-            objectFit: 'cover',
-            aspectRatio: '1/1'
-          }}
-        />
-        
-        {/* Floating elements mimicking chopsticks/ingredients */}
-        <motion.div
-          animate={{ y: [0, 15, 0], rotate: [0, 5, 0] }}
-          transition={{ repeat: Infinity, duration: 4, ease: "easeInOut", delay: 1 }}
-          style={{
-            position: 'absolute', top: '10%', right: '-10%',
-            background: '#FFC857', color: '#B71C1C',
-            padding: '10px 20px', borderRadius: '30px', fontWeight: 'bold', fontSize: '1.2rem',
-            boxShadow: '0 10px 20px rgba(0,0,0,0.3)'
-          }}
-        >
-          🍜 Authentic
-        </motion.div>
-      </motion.div>
-
-      {/* The Wavy / Torn Paper Edge at the bottom */}
-      <div style={{ position: 'absolute', bottom: -2, left: 0, width: '100%', zIndex: 20 }}>
-        <svg viewBox="0 0 1440 320" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ display: 'block', width: '100%', height: 'auto' }}>
-          {/* The wave fill color matches the background of the next section (#FFF6EC) */}
-          <path fill="#FFF6EC" d="M0,192L48,197.3C96,203,192,213,288,197.3C384,181,480,139,576,144C672,149,768,203,864,224C960,245,1056,235,1152,213.3C1248,192,1344,160,1392,144L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
-        </svg>
+    <section className="craving-hero" style={{ position: 'relative', minHeight: '88vh', background: 'linear-gradient(180deg, #D32F2F 0%, #8F0710 100%)', display: 'flex', alignItems: 'center', overflow: 'hidden', padding: '110px 5% 80px' }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 70% 48%, rgba(255, 193, 91, 0.32), transparent 28%), radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08), transparent 30%)', pointerEvents: 'none' }} />
+      <div className="hero-copy" style={{ position: 'relative', zIndex: 2, width: '46%', minWidth: '330px', color: '#FFF' }}>
+        <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} style={{ margin: '0 0 16px', color: '#FFD166', fontSize: '0.78rem', fontWeight: 900, letterSpacing: '0.16em', textTransform: 'uppercase' }}>India's food, thoughtfully found</motion.p>
+        <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.7 }} style={{ margin: 0, fontSize: 'clamp(3rem, 6vw, 6.5rem)', lineHeight: 0.94, letterSpacing: '-0.06em', fontWeight: 900 }}>Taste the <span style={{ color: '#FFD166' }}>culture.</span></motion.h1>
+        <motion.p initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.7 }} style={{ maxWidth: '470px', color: 'rgba(255,255,255,0.82)', fontSize: '1.15rem', lineHeight: 1.6, margin: '26px 0' }}>Discover restaurants, regional favourites, and food stories from the city you call home.</motion.p>
+        <motion.button initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.7 }} onClick={onOpenLocation} style={{ display: 'inline-flex', alignItems: 'center', gap: '9px', border: '1px solid rgba(255,255,255,0.35)', background: 'rgba(255,255,255,0.14)', color: '#FFF', borderRadius: '999px', padding: '12px 16px', cursor: 'pointer', fontWeight: 800, backdropFilter: 'blur(12px)' }}>
+          <MapPin size={17} /> {userCity ? `${userCity}, ${userState}` : 'Choose your city'} <ArrowRight size={16} />
+        </motion.button>
       </div>
 
-    </div>
+      <motion.div className="hero-food" initial={{ opacity: 0, scale: 0.82, rotate: 5 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ delay: 0.2, duration: 1, type: 'spring' }} style={{ position: 'absolute', right: '5%', top: '16%', width: 'min(47vw, 610px)', aspectRatio: '1', zIndex: 1 }}>
+        <motion.img src="https://images.unsplash.com/photo-1552611052-33e04de081de?w=1000&q=85" alt="A bowl of noodles" animate={{ y: [0, -13, 0] }} transition={{ repeat: Infinity, duration: 5.5, ease: 'easeInOut' }} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%', border: '8px solid rgba(255,255,255,0.9)', boxShadow: '0 35px 80px rgba(55,0,0,0.42)' }} />
+        <div style={{ position: 'absolute', inset: '10%', borderRadius: '50%', border: '1px solid rgba(255,255,255,0.25)', transform: 'scale(1.15)', pointerEvents: 'none' }} />
+        <motion.div animate={{ y: [0, 10, 0], rotate: [0, 4, 0] }} transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut', delay: 0.7 }} style={{ position: 'absolute', top: '10%', right: '-4%', background: '#FFD166', color: '#8F0710', padding: '11px 18px', borderRadius: '999px', fontWeight: 900, boxShadow: '0 12px 25px rgba(52,0,0,0.22)' }}>Authentic favourites</motion.div>
+      </motion.div>
+
+      <div style={{ position: 'absolute', bottom: -2, left: 0, width: '100%', zIndex: 3 }}>
+        <svg viewBox="0 0 1440 180" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ display: 'block', width: '100%', height: 'auto' }}><path fill="#F7F2EC" d="M0 112C160 158 288 152 442 105C615 52 707 50 865 105C1017 158 1180 169 1440 87V180H0V112Z" /></svg>
+      </div>
+    </section>
   );
 }

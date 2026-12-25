@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { User, Settings, Lock, Trash2, Edit3, MapPin } from 'lucide-react';
+import { User, MapPin } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Header({ currentCity, onOpenProfile }) {
@@ -102,14 +102,8 @@ export default function Header({ currentCity, onOpenProfile }) {
                   zIndex: 2000
                 }}
               >
-                <div style={{ padding: '15px', borderBottom: '1px solid #EEE', fontWeight: 'bold', color: '#333' }}>
-                  Account Settings
-                </div>
-                <button onClick={() => { setIsMenuOpen(false); onOpenProfile && onOpenProfile(); }} style={{ padding: '12px 15px', border: 'none', background: 'transparent', textAlign: 'left', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', color: '#555', fontSize: '0.9rem' }}><MapPin size={16}/> Location</button>
-                <button style={{ padding: '12px 15px', border: 'none', background: 'transparent', textAlign: 'left', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', color: '#555', fontSize: '0.9rem' }}><Edit3 size={16}/> Change Name</button>
-                <button style={{ padding: '12px 15px', border: 'none', background: 'transparent', textAlign: 'left', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', color: '#555', fontSize: '0.9rem' }}><Settings size={16}/> Manage Account</button>
-                <button style={{ padding: '12px 15px', border: 'none', background: 'transparent', textAlign: 'left', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', color: '#555', fontSize: '0.9rem' }}><Lock size={16}/> Change Password</button>
-                <button style={{ padding: '12px 15px', border: 'none', background: 'transparent', textAlign: 'left', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', color: '#D32F2F', fontSize: '0.9rem', borderTop: '1px solid #EEE' }}><Trash2 size={16}/> Delete Account</button>
+                <div style={{ padding: '15px', borderBottom: '1px solid #EEE', fontWeight: 'bold', color: '#333' }}>Your preferences</div>
+                <button onClick={() => { setIsMenuOpen(false); onOpenProfile && onOpenProfile(); }} style={{ padding: '14px 15px', border: 'none', background: 'transparent', textAlign: 'left', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', color: '#555', fontSize: '0.9rem' }}><MapPin size={16}/> Change city</button>
               </motion.div>
             )}
           </AnimatePresence>

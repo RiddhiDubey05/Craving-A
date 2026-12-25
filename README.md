@@ -1,79 +1,92 @@
+# CravingAI
 
-# 🍽️ CravingAI
+CravingAI is a city-first food discovery app for India. It helps people find dishes, compare restaurant options, filter by diet and budget, save favourites, and explore a city through a map.
 
-**The smartest way to discover your next meal.**
+The current product starts with Hyderabad and is designed so more Indian cities can be added without changing the UI architecture.
 
-Have you ever spent 30 minutes scrolling through food delivery apps, overwhelmed by choices, only to end up ordering the same thing you always do? We believe finding great food shouldn't feel like a chore. It should feel like discovering a hidden gem.
+## What Works
 
-CravingAI exists to solve the "what should I eat?" fatigue. We combined the visual inspiration of Pinterest, the seamless discovery of Swiggy/Zomato, and the intelligence of a personal AI concierge into one fluid experience. 
+- India-only state and city selection
+- Dish-first Food Finder with rule-based natural-language matching
+- Veg, non-veg, mood, budget, rating, cafe, and saved filters
+- Curated restaurant cards with Swiggy and Zomato search links
+- Leaflet/OpenStreetMap restaurant map
+- Google Places restaurant ratings through the FastAPI service when configured
+- Saved dishes and restaurants stored locally in the browser
+- Culture discovery cards with city-aware content
+- Clear fallback states when live provider data is unavailable
 
-Whether you're craving "something spicy and warm for a rainy day" or looking for the highest-rated vegan spot under $15, CravingAI understands your exact mood, budget, and taste.
+## Architecture
 
----
+```text
+src/
+  components/   UI sections and feature components
+  data/         curated city and dish seed data
+  services/     frontend API clients and fallback handling
+  utils/        small shared helpers
+  App.jsx       route and global state entry point
+  index.css     global styles and responsive rules
 
-## 🌟 The Experience
-
-CravingAI isn't just a search bar—it's a personalized food discovery engine. 
-
-### 🧭 Explore What's Good
-Drop into our **Explore Feed** to instantly see what's trending globally, uncover highly-rated hidden gems, and find the best meals under budget. No searching required.
-
-### 🤖 Chat with Your Personal Food Concierge
-Don't know what you want? Just ask. 
-*“I just finished a heavy workout and need high-protein Mediterranean food nearby.”* 
-Our AI concierge will instantly analyze your request, chat with you about your preferences, and present curated, real-time dish recommendations alongside the conversation.
-
-### 📸 Search by Vibe (Multimodal AI)
-Sometimes you don't have the words for what you want—you just have a craving. Drag and drop a photo of a dish, adjust the slider to balance visual similarity with your text instructions, and let our Multimodal AI find exactly what you're looking for.
-
-### 🛒 Seamless Checkout & Cart
-Found something you love? Add it to your cart, adjust quantities, and check out instantly with our beautiful, frictionless slide-over UI.
-
----
-
-## 🛠️ Built for Scale (The Tech)
-
-While CravingAI feels simple and human on the outside, it is powered by a robust, production-grade AI backend built to handle scale and complexity.
-
-- **The Brain:** Powered by AWS Bedrock (Claude 3.5 Sonnet) for natural language reasoning and Titan Multimodal Embeddings for processing image + text queries.
-- **The Engine:** A lightning-fast FAISS vector database enables real-time semantic retrieval of thousands of dishes.
-- **The Platform:** A high-performance FastAPI Python backend seamlessly connected to a modern, glassmorphic UI via vanilla JS/HTML/CSS for maximum speed.
-- **The Infrastructure:** Fully containerized with Docker, featuring automatic data seeding and local fallbacks for seamless deployment anywhere.
-
----
-
-## 🚀 Get Started
-
-Want to run CravingAI locally? It takes less than 2 minutes.
-
-### 1. Configure the Environment
-Clone the repository and set up your environment variables.
-```bash
-cp .env.example .env
-# Edit .env with your AWS credentials or SMTP settings if you wish to use real emails
+backend/
+  main.py       FastAPI application
+  requirements.txt
+  .env.example
 ```
 
-### 2. Run with Docker (Recommended)
-Launch the fully orchestrated environment in one command:
+The frontend is React + Vite. The backend is a small FastAPI service that proxies Google Places requests without exposing the provider key in browser code. The app remains usable with curated seed data when the backend or provider is unavailable.
+
+## Local Setup
+
+Install frontend dependencies:
+
 ```bash
-docker compose up --build
+npm install
 ```
-*Visit **(https://craving-ai-amti.vercel.app/)** to experience CravingAI.*
 
-### 3. Run Locally (Manual)
-If you prefer to run it outside of Docker:
+Start the backend:
+
 ```bash
-# Create and activate virtual environment
-python -m venv venv
-source venv/bin/activate  # Or .\venv\Scripts\activate on Windows
-
-# Install dependencies
-pip install -r backend/requirements.txt
-
-# Start the API server
+python -m pip install -r backend/requirements.txt
 python -m uvicorn backend.main:app --port 8000 --reload
 ```
 
----
+Create `.env.local` from `.env.example` if the backend is not running on the default URL:
 
-*Designed and engineered for food lovers who want more than just a list of restaurants.*
+```env
+VITE_API_BASE_URL=http://localhost:8000
+```
+
+Start the frontend in a second terminal:
+
+```bash
+npm run dev
+```
+
+## Backend Environment
+
+Set these variables on the backend host, never in the React app:
+
+```env
+GOOGLE_PLACES_API_KEY=your_restricted_server_key
+FRONTEND_ORIGINS=http://localhost:3000,http://localhost:5173,https://your-vercel-domain.vercel.app
+```
+
+The live restaurant endpoint is:
+
+```text
+GET /api/restaurants?city=Hyderabad
+GET /health
+```
+
+If `GOOGLE_PLACES_API_KEY` is missing, `/api/restaurants` returns a clear configuration error and the frontend shows curated guide data instead of inventing live ratings.
+
+## Verification
+
+```bash
+npm run build
+python -m compileall -q backend
+```
+
+## Product Direction
+
+The next backend-backed features are verified dish menus, opening hours, community submissions with moderation, and group food polls. Until those services exist, the UI labels seed data and coming-soon areas explicitly.

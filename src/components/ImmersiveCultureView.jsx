@@ -1,9 +1,11 @@
 ﻿import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, MapPin, Star, ShoppingBag, Music, Loader2 } from 'lucide-react';
+import { ArrowLeft, MapPin, Star, Music, Loader2 } from 'lucide-react';
 import ImageWithLoader from './ImageWithLoader';
 import { getImageUrl } from '../services/apiService';
 import { formatPrice } from '../utils/currency';
+
+const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 
 export default function ImmersiveCultureView(props) {
   const region = props.region;
@@ -58,7 +60,7 @@ export default function ImmersiveCultureView(props) {
 
     const fetchDeliveryItems = async () => {
       try {
-        const response = await fetch('http://localhost:3001/api/culture-delivery', {
+        const response = await fetch(`${API_BASE}/api/culture-delivery`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ culture: region.title, city: userCity })
@@ -69,7 +71,7 @@ export default function ImmersiveCultureView(props) {
           throw new Error('Failed to fetch');
         }
         setDeliveryItems(data);
-      } catch (err) {
+      } catch {
         console.error('Using fallback delivery items');
         const fx = userCountry;
         const specificFallbacks = {
@@ -120,12 +122,11 @@ export default function ImmersiveCultureView(props) {
 
     fetchDeliveryItems();
 
+    const audio = audioRef.current;
     return () => {
-      if (audioRef.current) {
-        audioRef.current.pause();
-      }
+      audio?.pause();
     };
-  }, [region.id, region.title, userCity, userCountry]);
+  }, [region.id, region.title, userCity, userCountry, assets.audioStartOffset]);
 
   return (
     <motion.div

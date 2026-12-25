@@ -1,61 +1,42 @@
-<<<<<<< HEAD
-# dependencies
+# Dependencies
 node_modules/
 
-# env files
-.env
-.env.local
-.env.*
-
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# build
-dist/
-build/
-
-# cache
-.cache/
-.vite/
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# IDE
-.vscode/
-
-# misc
-*.log
-=======
-# Environments
+# Environment files and secrets
 .env
 .env.*
 !.env.example
 
-# Virtual environments
+# Logs and build output
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+dist/
+build/
+.cache/
+.vite/
+
+# Python environments and caches
 venv/
 env/
 .venv/
-
-# Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 
-# Data and Models
+# Generated data and local models
 data/
 vector_db/
 
-# Scratch & Logs
-scratch/
-*.log
-
-# IDEs
+# OS and IDE files
+.DS_Store
+Thumbs.db
 .vscode/
 .idea/
-.DS_Store
->>>>>>> b74da2c25a4476cc0700f9201f545cce0b0ec782
+.sf/
+
+# Keep curated app data and the backend environment template in source control
+!src/data/
+!src/data/restaurants.js
+!backend/.env.example

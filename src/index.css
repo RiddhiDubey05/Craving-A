@@ -29,6 +29,69 @@ body[data-theme='night'] {
   color: var(--text-light);
 }
 
+.home-shell {
+  position: relative;
+  isolation: isolate;
+  background: #F7F2EC;
+}
+
+.home-shell > *:not(.ambient-backdrop) {
+  position: relative;
+  z-index: 1;
+}
+
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: .7;
+}
+
+.ambient-grid {
+  position: absolute;
+  inset: -20%;
+  background-image: linear-gradient(rgba(183, 92, 59, .105) 1px, transparent 1px), linear-gradient(90deg, rgba(183, 92, 59, .105) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(700px) rotateX(58deg) translateY(22%);
+  transform-origin: center bottom;
+  animation: gridDrift 24s linear infinite;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 35%, black 80%, transparent 100%);
+}
+
+.ambient-streak {
+  position: absolute;
+  height: 2px;
+  width: 260px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(211, 47, 47, .18), rgba(255, 200, 87, .48), transparent);
+  filter: blur(.2px);
+  transform: translate3d(calc((var(--pointer-x) - 50%) * .08), calc((var(--pointer-y) - 50%) * .08), 0) rotate(-18deg);
+  animation: streakDrift 18s ease-in-out infinite;
+}
+
+.ambient-streak-one { top: 24%; left: 8%; animation-delay: -3s; }
+.ambient-streak-two { top: 58%; right: 4%; width: 340px; animation-delay: -9s; }
+.ambient-streak-three { top: 78%; left: 35%; width: 180px; animation-delay: -14s; }
+
+@keyframes gridDrift {
+  from { background-position: 0 0; }
+  to { background-position: 58px 58px; }
+}
+
+@keyframes streakDrift {
+  0%, 100% { opacity: .2; transform: translate3d(calc((var(--pointer-x) - 50%) * .08), calc((var(--pointer-y) - 50%) * .08), 0) rotate(-18deg); }
+  50% { opacity: .72; transform: translate3d(90px, -28px, 0) rotate(-18deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-grid,
+  .ambient-streak {
+    animation: none;
+  }
+}
+
 .cinematic-canvas {
   position: absolute;
   top: 0;
@@ -74,6 +137,74 @@ body[data-theme='night'] .glass-panel {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
+}
+
+@media (max-width: 760px) {
+  .craving-hero {
+    min-height: 760px !important;
+    align-items: flex-start !important;
+    padding-top: 120px !important;
+  }
+
+  .hero-copy {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .hero-food {
+    width: min(78vw, 380px) !important;
+    right: 8% !important;
+    top: auto !important;
+    bottom: 65px !important;
+  }
+
+  .restaurant-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .city-map-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .discovery-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .restaurant-card {
+    min-height: 0 !important;
+  }
+
+  .massive-search {
+    margin-top: -42px !important;
+  }
+
+  .massive-search-form {
+    padding: 13px !important;
+    border-radius: 22px !important;
+  }
+
+  .massive-search-form > div:first-child {
+    gap: 9px !important;
+  }
+
+  .massive-search-form input {
+    min-width: 0;
+    font-size: 1rem !important;
+  }
+
+  .massive-search-form button[type='submit'] {
+    padding: 10px 14px !important;
+    font-size: 0.9rem !important;
+  }
+
+  .massive-search-form > div:last-child {
+    padding-left: 0 !important;
+    gap: 8px !important;
+  }
+
+  .massive-search-form > div:last-child > div:last-child {
+    display: none !important;
+  }
 }
 .dynamic-bg {
   background: linear-gradient(-45deg, #FFF6EC, #FFDAB9, #FFE4C4, #FFF6EC);

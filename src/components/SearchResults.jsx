@@ -4,23 +4,23 @@ import { searchDishes } from '../services/apiService';
 import ImageWithLoader from './ImageWithLoader';
 
 
-export default function SearchResults({ query, isVegOnly, onBack, onNavigate, onTriggerAssistant }) {
-  const [results, setResults] = useState([]);
-  const [loading, setLoading] = useState(true);
+export default function SearchResults({ query, diet = 'all', userCity, userCountry, onBack, onNavigate, onTriggerAssistant }) {
+  const requestKey = `${query}|${diet}|${userCity}|${userCountry}`;
+  const [searchState, setSearchState] = useState({ key: '', results: [] });
 
   useEffect(() => {
-    setLoading(true);
-    searchDishes(query, isVegOnly)
+    searchDishes(query, diet, userCity, userCountry)
       .then(data => {
-        setResults(data || []);
-        setLoading(false);
+        setSearchState({ key: requestKey, results: data || [] });
       })
       .catch(err => {
         console.error("Search error in component:", err);
-        setResults([]);
-        setLoading(false);
+        setSearchState({ key: requestKey, results: [] });
       });
-  }, [query, isVegOnly]);
+  }, [query, diet, userCity, userCountry, requestKey]);
+
+  const loading = searchState.key !== requestKey;
+  const results = loading ? [] : searchState.results;
 
   if (loading) {
     return (
@@ -42,7 +42,7 @@ export default function SearchResults({ query, isVegOnly, onBack, onNavigate, on
         initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 50 }}
         style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: 9000, background: 'rgba(255, 246, 236, 0.95)', backdropFilter: 'blur(10px)', padding: '100px 5%', textAlign: 'center', overflowY: 'auto' }}
       >
-        <h2>No results found for "{query}" {isVegOnly && '(Veg Only)'}</h2>
+        <h2>No results found for "{query}" {diet !== 'all' && `(${diet === 'veg' ? 'Veg' : 'Non-Veg'})`}</h2>
         <button onClick={onBack} style={{ padding: '10px 20px', borderRadius: '20px', background: '#2C2C2C', color: '#FFF', cursor: 'pointer', border: 'none' }}>Go Back</button>
       </motion.div>
     );
@@ -83,11 +83,11 @@ export default function SearchResults({ query, isVegOnly, onBack, onNavigate, on
           style={{ flex: '1 1 400px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}
         >
           <div style={{ display: 'inline-block', padding: '5px 15px', background: mainDish.type === 'veg' ? '#4CAF50' : '#F44336', color: '#FFF', borderRadius: '20px', fontWeight: 'bold', marginBottom: '15px', width: 'fit-content' }}>
-            {mainDish.type === 'veg' ? '🟢 Pure Veg' : '🔴 Non-Veg'}
+            {mainDish.type === 'veg' ? '🟢 Veg' : '🔴 Non-Veg'}
           </div>
           <h1 style={{ fontSize: '3.5rem', margin: '0 0 20px 0', color: '#2C2C2C', lineHeight: 1.1 }}>{mainDish.name}</h1>
           <p style={{ fontSize: '1.2rem', color: '#666', marginBottom: '40px' }}>
-            We've scanned the entire city to find the best options for you. Order now, navigate to the restaurant, or cook it yourself with Chef Capy!
+            We've scanned the city for restaurants that match your craving. Compare ratings, save favourites, and choose where to order.
           </p>
 
           {/* Price Comparison Table */}
@@ -132,7 +132,7 @@ export default function SearchResults({ query, isVegOnly, onBack, onNavigate, on
               onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}
             >
               <span>👨‍🍳 Make it Now</span>
-              <span style={{ fontSize: '0.9rem', opacity: 0.8, fontWeight: 'normal' }}>Learn with Chef Capy</span>
+              <span style={{ fontSize: '0.9rem', opacity: 0.8, fontWeight: 'normal' }}>Save to shortlist</span>
             </button>
           </div>
 

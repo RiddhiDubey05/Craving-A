@@ -1,6 +1,6 @@
 ﻿import { formatPrice } from '../utils/currency';
 
-const API_BASE = 'http://localhost:3001';
+const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 
 export const semanticImageMap = [
   { keywords: ['pani puri', 'golgappa', 'phuchka', 'gupchup'], url: 'https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=800&q=80' },
@@ -40,24 +40,77 @@ export const semanticImageMap = [
   { keywords: ['cake', 'dessert', 'chocolate', 'sweet', 'ice cream', 'pastry', 'cookie', 'donut', 'muffin', 'pie', 'tart'], url: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800&q=80' }
 ];
 
+const specificDishImageMap = [
+  { names: ['spicy ramen', 'ramen'], url: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800&q=80' },
+  { names: ['pad thai'], url: 'https://images.unsplash.com/photo-1559314809-0d155014e29e?w=800&q=80' },
+  { names: ['spaghetti carbonara', 'carbonara'], url: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?w=800&q=80' },
+  { names: ['truffle pasta'], url: 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800&q=80' },
+  { names: ['lasagna'], url: 'https://images.unsplash.com/photo-1619895092538-128341789043?w=800&q=80' },
+  { names: ['mac and cheese'], url: 'https://images.unsplash.com/photo-1612871689353-cccf581d667b?w=800&q=80' },
+  { names: ['dan dan noodles'], url: 'https://images.unsplash.com/photo-1552611052-33e04de081de?w=800&q=80' },
+  { names: ['hakka noodles', 'chowmein'], url: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=800&q=80' },
+  { names: ['sushi platter', 'sushi'], url: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800&q=80' },
+  { names: ['loaded burger', 'classic cheeseburger', 'cheeseburger'], url: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80' },
+  { names: ['truffle pizza', 'margherita pizza', 'pizza'], url: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=80' },
+  { names: ['butter chicken'], url: 'https://images.unsplash.com/photo-1603894584373-5ac82b6ae398?w=800&q=80' },
+  { names: ['hyderabadi biryani', 'biryani'], url: 'https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=800&q=80' },
+  { names: ['palak paneer'], url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc0?w=800&q=80' },
+  { names: ['masala dosa'], url: 'https://images.unsplash.com/photo-1589301760014-d929f39ce9b1?w=800&q=80' },
+  { names: ['sichuan hotpot', 'hotpot'], url: 'https://images.unsplash.com/photo-1582878826629-29b7ad1cb438?w=800&q=80' },
+  { names: ['peking duck'], url: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80' },
+  { names: ['xiaolongbao'], url: 'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=800&q=80' },
+  { names: ['ribeye steak', 'steak'], url: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&q=80' },
+  { names: ['dark mocha', 'mocha'], url: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=800&q=80' },
+  { names: ['matcha latte'], url: 'https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?w=800&q=80' },
+  { names: ['new york cheesecake', 'cheesecake'], url: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&q=80' },
+  { names: ['mango sticky rice'], url: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800&q=80' }
+];
+
+const genericFoodImages = [
+  'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80',
+  'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80',
+  'https://images.unsplash.com/photo-1543353071-873f17a7a088?w=800&q=80',
+  'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80'
+];
+
+export const isUsableImageUrl = (url) => {
+  return typeof url === 'string' && /^https?:\/\//i.test(url.trim());
+};
+
+const pickStableFallbackImage = (key) => {
+  const safeKey = String(key || 'food');
+  const hash = Array.from(safeKey).reduce((sum, char) => sum + char.charCodeAt(0), 0);
+  return genericFoodImages[hash % genericFoodImages.length];
+};
+
 export const getImageUrl = (dishName) => {
-  const lowerName = dishName.toLowerCase();
+  const lowerName = String(dishName || '').toLowerCase().trim();
+
+  for (let item of specificDishImageMap) {
+    if (item.names.some(name => lowerName === name || lowerName.includes(name))) {
+      return item.url;
+    }
+  }
+
   for (let category of semanticImageMap) {
     if (category.keywords.some(kw => lowerName.includes(kw))) {
       return category.url;
     }
   }
-  return 'https://image.pollinations.ai/prompt/' + encodeURIComponent(dishName + ' delicious food plate restaurant quality photography') + '?width=800&height=600&nologo=true';
+
+  return pickStableFallbackImage(lowerName);
 };
 
-export const searchDishes = async (query, isVegOnly, city, country) => {
+export const searchDishes = async (query, diet = 'all', city, country) => {
+  const selectedDiet = typeof diet === 'boolean' ? (diet ? 'veg' : 'all') : diet;
+  const isVegOnly = selectedDiet === 'veg';
   const effectiveCity = city || 'Mumbai';
   const effectiveCountry = country || 'India';
   try {
     const res = await fetch(API_BASE + '/api/search', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query, isVegOnly, city: effectiveCity })
+      body: JSON.stringify({ query, diet: selectedDiet, isVegOnly, city: effectiveCity })
     });
 
     if (!res.ok) throw new Error('Search API Failed');
@@ -67,8 +120,9 @@ export const searchDishes = async (query, isVegOnly, city, country) => {
     const results = backendData.map(item => ({
       id: item.id,
       name: item.dishName,
-      type: isVegOnly ? 'veg' : 'non-veg',
-      img: getImageUrl(item.dishName),
+      restaurant: item.restaurant,
+      type: item.type || item.foodType || (item.is_vegetarian || item.is_vegan || item.isVegetarian ? 'veg' : selectedDiet === 'veg' ? 'veg' : 'non-veg'),
+      img: isUsableImageUrl(item.imageUrl) ? item.imageUrl : getImageUrl(item.dishName),
       zomato: parseInt(item.price.replace(/\D/g, '')) || 350,
       swiggy: (parseInt(item.price.replace(/\D/g, '')) || 350) - 15,
       toing: (parseInt(item.price.replace(/\D/g, '')) || 350) - 40,
@@ -86,7 +140,7 @@ export const searchDishes = async (query, isVegOnly, city, country) => {
     return [{
       id: 999,
       name: safeQuery.charAt(0).toUpperCase() + safeQuery.slice(1),
-      type: isVegOnly ? 'veg' : 'non-veg',
+      type: selectedDiet === 'veg' ? 'veg' : 'non-veg',
       img: getImageUrl(safeQuery),
       zomato: formatPrice(basePrice, effectiveCountry),
       swiggy: formatPrice(basePrice - 15, effectiveCountry),

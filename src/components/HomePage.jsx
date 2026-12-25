@@ -1,74 +1,34 @@
-﻿import { useState, useEffect } from 'react';
-import { useScroll, useTransform, motion } from 'framer-motion';
 import Header from './Header';
 import ThematicHero from './ThematicHero';
-import MassiveSearch from './MassiveSearch';
 import TrendingFoods from './TrendingFoods';
+import CityRestaurantMap from './CityRestaurantMap';
 import CuisineCategories from './CuisineCategories';
-import ChefStoriesAndMap from './ChefStoriesAndMap';
-import ExploreNearby from './ExploreNearby';
-import FloatingFoodParallax from './FloatingFoodParallax';
-import RecipeModal from './RecipeModal';
-import RestaurantMenuModal from './RestaurantMenuModal';
+import FoodFinder from './FoodFinder';
+import DiscoveryHighlights from './DiscoveryHighlights';
+import AmbientBackdrop from './AmbientBackdrop';
+import Footer from './Footer';
 
-export default function HomePage(props) {
-  const userCity = props.userCity;
-  const userCountry = props.userCountry;
-  const userPosition = props.userPosition;
-  const onSearch = props.onSearch;
-  const onViewStories = props.onViewStories;
-  const onCookChat = props.onCookChat;
-  const onOpenProfile = props.onOpenProfile;
-
-  const { scrollY } = useScroll();
-  const backgroundY = useTransform(scrollY, [0, 1000], [0, 150]);
-  const [navigationTarget, setNavigationTarget] = useState(null);
-
-  const handleRouteSelect = (routeObj) => {
-    setNavigationTarget(routeObj);
-    window.scrollTo({ top: document.body.scrollHeight / 2, behavior: 'smooth' });
-
-    window.dispatchEvent(new CustomEvent('frog-speak', { detail: 'Starting navigation to ' + routeObj.name + ' by ' + routeObj.mode + '. Lets go!' }));
-
-    setTimeout(() => {
-      window.dispatchEvent(new CustomEvent('frog-speak', { detail: 'Head straight down the street, it smells great this way.' }));
-    }, 5000);
-
-    setTimeout(() => {
-      window.dispatchEvent(new CustomEvent('frog-speak', { detail: 'We have arrived at ' + routeObj.name + '! Enjoy your food!' }));
-    }, 12000);
-  };
-
+export default function HomePage({ userCity, userState, onOpenLocation }) {
   return (
-    <div style={{ width: '100vw', overflowX: 'hidden', position: 'relative', background: '#FFF6EC' }}>
-
-      <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 0, pointerEvents: 'none', backgroundImage: 'radial-gradient(circle at 50% 20%, rgba(255, 122, 48, 0.05) 0%, transparent 50%), radial-gradient(circle at 80% 60%, rgba(211, 47, 47, 0.03) 0%, transparent 40%)' }}>
-        <FloatingFoodParallax scrollY={backgroundY} />
-      </div>
-
-      <div style={{ position: 'relative', zIndex: 10 }}>
-        <Header onSearch={onSearch} onOpenProfile={onOpenProfile} />
-        <ThematicHero />
-
-        <MassiveSearch
-          onSearch={onSearch}
-          onSubmitSearch={() => {
-            const el = document.getElementById('cuisine-categories');
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }}
-        />
-
-        <TrendingFoods userCity={userCity} userCountry={userCountry} onCookChat={onCookChat} />
-
-        <CuisineCategories userCity={userCity} userCountry={userCountry} onCookChat={onCookChat} />
-
-        <ChefStoriesAndMap onViewAllStories={onViewStories} onCookChat={onCookChat} navigationTarget={navigationTarget} userPosition={userPosition} onExploreClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })} />
-
-        <ExploreNearby onRouteSelect={handleRouteSelect} userPosition={userPosition} />
-      </div>
-
-      <RecipeModal />
-      <RestaurantMenuModal />
+    <div className="home-shell" style={{ width: '100vw', minHeight: '100vh', overflowX: 'hidden' }}>
+      <AmbientBackdrop />
+      <Header currentCity={userCity} onOpenProfile={onOpenLocation} />
+      <main>
+        <ThematicHero userCity={userCity} userState={userState} onOpenLocation={onOpenLocation} />
+        <FoodFinder userCity={userCity} />
+        <section id="restaurants" style={{ padding: '72px 5% 40px', background: 'rgba(247,242,236,.72)', backdropFilter: 'blur(2px)' }}>
+          <div style={{ maxWidth: '1180px', margin: '0 auto' }}>
+            <p style={{ color: '#B65C3B', fontWeight: 800, fontSize: '0.78rem', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '10px' }}>Curated for your city</p>
+            <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)', color: '#29231F', margin: 0, letterSpacing: '-0.03em' }}>Best restaurants in {userCity || 'India'}</h2>
+            <p style={{ color: '#756B64', fontSize: '1.05rem', margin: '12px 0 0' }}>A focused shortlist of places worth making plans for.</p>
+          </div>
+        </section>
+        <TrendingFoods userCity={userCity} userState={userState} />
+        <CityRestaurantMap userCity={userCity} />
+        <DiscoveryHighlights />
+        <CuisineCategories userCity={userCity} userCountry="India" />
+      </main>
+      <Footer />
     </div>
   );
 }
