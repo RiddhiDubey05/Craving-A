@@ -1,6 +1,8 @@
 # 🍽️ CravingAI
 
 **Discover food by your cravings, not just restaurant names.**
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/767ef359-cb03-4005-8616-834ce6a1e280" />
+
 
 CravingAI is a city-first food discovery platform for India that helps users explore dishes, discover restaurants, and find food based on their preferences. Currently focused on Hyderabad, the platform is designed to expand to other Indian cities.
 
