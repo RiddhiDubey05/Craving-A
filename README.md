@@ -72,4 +72,4 @@ For live restaurant data, configure `GOOGLE_PLACES_API_KEY` in the backend envir
 
 *CravingAI — Every great food discovery starts with a craving.* 🍜
 
-**http://localhost:5173,https://your-vercel-domain.vercel.app**
+**visit:https://craving-ai-xfy2.vercel.app/**
