@@ -3,6 +3,7 @@
 **Discover food by your cravings, not just restaurant names.**
 <img width="1892" height="918" alt="Screenshot (1047)" src="https://github.com/user-attachments/assets/5a197fc4-14d3-443c-b637-d2924d4910d4" />
 <img width="1920" height="914" alt="Screenshot (1048)" src="https://github.com/user-attachments/assets/b3a39781-0275-491c-90c3-531a49df1e8e" />
+<img width="1920" height="916" alt="Screenshot (1051)" src="https://github.com/user-attachments/assets/4959df54-6dbc-4f77-91fc-2971b0794155" />
 
 
 
